@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kumpulan Link Map Sus Roblox</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+    animation:bgmove 8s ease infinite;
+    background-size:300% 300%;
+    color:white;
+}
+
+@keyframes bgmove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* LOGIN BOX */
+#login{
+    background:rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding:30px;
+    width:330px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,0,0,0.4);
+}
+
+#login h2{
+    margin-bottom:8px;
+}
+
+#login p{
+    font-size:13px;
+    opacity:0.8;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border-radius:8px;
+    border:none;
+    background:#111;
+    color:white;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:25px;
+    background: linear-gradient(45deg,#ff0000,#ff4d4d);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px red;
+}
+
+/* LOADING */
+#loading{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+
+.loader{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:6px solid rgba(255,255,255,0.2);
+    border-top:6px solid red;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg)}
+}
+
+/* CUSTOM ALERT */
+#alert{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.alert-box{
+    background:#111;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    width:260px;
+    box-shadow:0 0 20px red;
+}
+
+.alert-box button{
+    margin-top:15px;
+}
+
+/* JUMPSCARE */
+#jumpscare{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:black;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+#jumpscare img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:shake 0.1s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translate(0)}
+    25%{transform:translate(-5px,5px)}
+    50%{transform:translate(5px,-5px)}
+    75%{transform:translate(-5px,-5px)}
+    100%{transform:translate(5px,5px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2>Kumpulan Link Map Sus Roblox</h2>
+    <p>Login untuk membuka koleksi map</p>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">MASUK</button>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loader"></div>
+    <p style="margin-top:15px;">Memuat data map...</p>
+</div>
+
+<!-- ALERT -->
+<div id="alert">
+    <div class="alert-box">
+        <p id="alertText"></p>
+        <button onclick="closeAlert()">OK</button>
+    </div>
+</div>
+
+<!-- JUMPSCARE -->
+<div id="jumpscare">
+    <img src="jumpscare.jpg">
+    <audio id="scream" src="jumpscare.mp3"></audio>
+</div>
+
+<script>
+const USERNAME = "Condo233";
+const PASSWORD = "Condo233";
+
+function showAlert(text){
+    document.getElementById("alertText").innerText = text;
+    document.getElementById("alert").style.display="flex";
+}
+
+function closeAlert(){
+    document.getElementById("alert").style.display="none";
+}
+
+function login(){
+    const user = username.value;
+    const pass = password.value;
+
+    if(user === USERNAME && pass === PASSWORD){
+        showAlert("Login berhasil!");
+        setTimeout(()=>{
+            closeAlert();
+            document.getElementById("login").style.display="none";
+            document.getElementById("loading").style.display="flex";
+
+            setTimeout(()=>{
+                document.getElementById("loading").style.display="none";
+                document.getElementById("jumpscare").style.display="flex";
+                document.getElementById("scream").play();
+            },2500);
+        },1200);
+    }else{
+        showAlert("Username atau Password salah!");
+    }
+}
+</script>
+
+</body>
+</html>
